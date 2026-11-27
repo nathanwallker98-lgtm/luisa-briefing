@@ -37,10 +37,11 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @media(max-width:720px){.grid2{grid-template-columns:1fr}h1{font-size:30px}}
 footer{margin-top:60px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 code{background:#101a31;padding:1px 6px;border-radius:5px;font-size:.92em}
-</style>
-</head>
-<body>
-<nav><div class="wrap" style="padding:0 20px">
+
+.tabs{position:sticky;
+<div class="tabs"><button id="b-briefing" class="on" data-p="briefing">1 · Briefing da Luísa</button><button id="b-custos" data-p="custos">2 · Custos, mercado e preços</button></div>
+<div id="tab-briefing" class="pane">
+<nav class="subnav"><div class="wrap" style="padding:0 20px">
 <a href="#o-que-e">O que é</a><a href="#resultados">Resultados</a><a href="#inteligencia">Inteligência</a><a href="#publico">Para quem é</a><a href="#mercado">Mercado</a><a href="#planos">Planos</a><a href="#riscos">Riscos</a><a href="#proximos">Recomendação</a>
 </div></nav>
 <div class="wrap">
@@ -166,7 +167,7 @@ code{background:#101a31;padding:1px 6px;border-radius:5px;font-size:.92em}
 <div class="card"><h3 style="margin-top:0" class="bad">Onde perde</h3><ul><li>Não é API oficial (risco e percepção)</li><li>Implantação ainda depende de trabalho manual e algum código</li><li>Sem case externo publicável com incremento provado</li><li>Concorrentes têm marca e suporte estruturado</li></ul></div>
 </div>
 
-<h2 id="planos">6. Planos e preços (proposta, a validar)</h2>
+<h2 id="planos">6. Planos e preços (proposta, a validar)</h2><div class="note"><b>Atenção:</b> a tabela abaixo é o rascunho inicial. Com o custo real medido (aba <a href="#custos" style="color:var(--cy)">Custos, mercado e preços</a>, seção 5), esses valores perdem dinheiro no custo atual do motor. Não usar como tabela final.</div>
 <p><b>Premissas:</b> a âncora é o humano a R$ 5 a 7 mil por mês, 8 h por dia; a Luísa deve custar uma fração e entregar 24 h. O custo real por conversa ainda não foi medido, então os valores abaixo são <b>ponto de partida</b>. Como o incremento não está provado, a venda deve começar por <b>piloto pago</b>, não por promessa.</p>
 <div class="tw"><table>
 <tr><th>Plano</th><th>Para quem</th><th>Inclui</th><th class="n">Mensal (R$)</th></tr>
@@ -213,6 +214,190 @@ code{background:#101a31;padding:1px 6px;border-radius:5px;font-size:.92em}
 <li>Contrato anual com TCV como meta, não como único caminho.</li>
 <li>Antes de vender fora: custo por conversa, case com incremento medido, contrato com cláusula de LGPD e implantação que não dependa de código.</li>
 <li>Não vender para e-commerce de ticket baixo, bancos ou quem exija API oficial.</li>
+</ol>
+<h3>O que falta para virar peça de venda final</h3>
+<ul><li>Custo por conversa, lead e venda</li><li>Resultado do grupo de controle</li><li>Idade e perfil do lead final</li><li>Preços atuais dos concorrentes</li><li>Quanto da implantação ainda exige código</li></ul>
+
+<footer>Luísa · briefing de 27/11/2026 · documento de trabalho, não é oferta comercial. Resultados passados descrevem o que ocorreu em três projetos e não garantem resultado futuro.</footer>
+</div>
+</div>
+<div id="tab-custos" class="pane" hidden><nav class="subnav"><div class="wrap" style="padding:0 20px">
+<a href="#c-custo">Custo medido</a><a href="#c-controle">Grupo de controle</a><a href="#c-perfil">Perfil e idade</a><a href="#c-mercado">Preços de mercado</a><a href="#c-sustenta">Sustentabilidade</a><a href="#c-setup">Implantação</a><a href="#c-entregaveis">Entregáveis</a><a href="#c-falta">O que falta</a>
+</div></nav>
+<div class="wrap">
+<header>
+<span class="tag">Estudo · 27/11/2026</span>
+<h1>Custos, mercado e preços</h1>
+<p class="sub">Quanto custa operar a Luísa, o que o mercado cobra, o que dá para sustentar e como organizar planos e entregáveis.</p>
+<div class="note"><b>Documento interno de análise.</b> Traz custo unitário real da operação. Valores em dólar são o preço de API equivalente (não é fatura). Câmbio de R$ 5,50 por US$ foi suposição minha, não consultada. Preços de mercado vêm de pesquisa pública de 27/11/2026, com itens não confirmados listados na seção 8.</div>
+</header>
+
+<div class="card"><b>Resumo em 5 linhas</b><ol>
+<li>Custo medido: <b>US$ 0,355 por chamada</b>, <b>≈ US$ 0,76 por conversa</b> e <b>≈ US$ 25 por venda com ação nossa</b> (≈ R$ 140).</li>
+<li>Hoje a operação não custa isso em caixa: roda em assinaturas fixas. Para vender como produto, o custo equivalente de API é a base honesta.</li>
+<li>Com esse custo, os planos que eu havia proposto <b>perdem dinheiro</b> (seção 5). Não publicar tabela antes de baixar o custo.</li>
+<li>Não existe grupo de controle: o ganho incremental da Luísa continua não provado.</li>
+<li>Idade do lead não está em campo estruturado; o perfil que os dados sustentam é de comportamento.</li>
+</ol></div>
+
+<h2 id="c-custo">1. Custo da operação: o que foi medido</h2>
+<p>Fonte: telemetria do servidor, só leitura. Cobre 19 a 23/11 (2.152 chamadas com custo registrado) e 13 a 27/11 (contagem de chamadas e conversas).</p>
+<div class="kpis">
+<div class="kpi"><b>US$ 0,355</b><span>por chamada ao motor (média de 2.152 chamadas)</span></div>
+<div class="kpi"><b>≈ US$ 0,76</b><span>por conversa (≈ R$ 4,20)</span></div>
+<div class="kpi"><b>≈ US$ 25</b><span>por venda com ação nossa (≈ R$ 140)</span></div>
+<div class="kpi"><b>≈ US$ 150/dia</b><span>média de 19 a 23/11, variando de US$ 47 a 235</span></div>
+</div>
+<div class="tw"><table>
+<tr><th>Medida</th><th>Valor</th><th>Observação</th></tr>
+<tr><td>Custo por chamada</td><td>US$ 0,355</td><td>Varia de US$ 0,34 a 0,36 por dia</td></tr>
+<tr><td>Chamadas de 13 a 27/11</td><td>6.633</td><td>Sem contar 145 canceladas e 425 que caíram no Codex</td></tr>
+<tr><td>Custo equivalente no período</td><td>≈ US$ 2.350</td><td>Estimativa: 6.633 × US$ 0,355</td></tr>
+<tr><td>Conversas com resposta do bot</td><td>3.101</td><td>Conversas distintas desde 13/11</td></tr>
+<tr><td>Vendas com ação nossa</td><td>≈ 93</td><td>50 (Cliente A) + 11 (B) + 32 (C); as janelas diferem um pouco</td></tr>
+<tr><td>Custo por lead da base</td><td>Não calculável</td><td>Não sabemos quantos leads existem no total; a unidade medida é a conversa</td></tr>
+</table></div>
+
+<h3>Por que a chamada custa tanto</h3>
+<ul>
+<li>O prompt de sistema tem cerca de 88 mil tokens e a chamada regrava quase tudo no cache. Só <b>2%</b> é lido do cache, porque o contexto de cada lead fica dentro do bloco fixo.</li>
+<li>Em teste controlado, separar a parte fixa da parte do lead baixou o custo de <b>US$ 0,345 para US$ 0,013 por chamada (−96%)</b>.</li>
+</ul>
+
+<h3>O que isso significa para o caixa hoje</h3>
+<ul>
+<li>O motor roda pelo <code>claude -p</code> em assinaturas fixas (uma Pro e uma Max 20x), não por token. Em caixa, o custo marginal é quase zero hoje.</li>
+<li>O limite é a cota: a conta Pro bateu o teto entre 13 e 16/11.</li>
+<li><b class="warn">Risco para vender:</b> não verifiquei se os termos da Anthropic permitem usar assinatura de pessoa física para atender clientes de terceiros. Confirmar antes de vender. Se for vedado, o custo passa a ser o da API, que é o equivalente acima.</li>
+</ul>
+<div class="note"><b>Custos que não consegui medir:</b> servidor AWS, chips e aparelhos, painel SaaS e o tempo de implantação e QA. O tempo humano provavelmente é o maior custo hoje. As 6.633 chamadas incluem reprocessamento e decisões sem envio, por isso o custo por mensagem enviada é maior que o custo por conversa.</div>
+
+<h2 id="c-controle">2. Grupo de controle</h2>
+<p><b class="bad">Não existe.</b> O código do painel diz literalmente que a venda incremental "só se mede com grupo de controle, ainda não definido" (<code>bot/painel/comercial.py:296</code>). Qualquer número de "venda da Luísa" é correlação.</p>
+<p><b>Por que importa:</b> Pix gerado e cartão recusado sem nosso contato pagam sozinhos em 94% e 96%. O ganho possível da Luísa está no resíduo: abandono, cartão recusado, fatura expirada e quem trava num obstáculo prático.</p>
+<h3>Como medir (estimativa a confirmar)</h3>
+<ul>
+<li>Separar aleatoriamente uma parte dos carrinhos recentes e não tocar neles por 24 h; comparar a taxa de compra dos dois grupos.</li>
+<li>Para detectar 4% contra 8% de conversão, com 80% de poder, são ≈ <b>550 leads por grupo</b>.</li>
+<li>Com 50% de controle: ≈ 1.100 leads, de 8 a 10 dias no SIC. Com 15% de controle: ≈ 3.700 leads, de 25 a 35 dias.</li>
+<li>Segurança: deixar de tocar não aumenta risco de chip.</li>
+<li><b>Decisão pendente:</b> quanto do fluxo vai para controle e em qual projeto. Sugestão: começar no Cliente C (SIC), que tem volume de carrinho recente.</li>
+</ul>
+
+<h2 id="c-perfil">3. Perfil e idade do cliente ideal</h2>
+<p><b>Idade do lead final: não está medida.</b> Os campos que a Luísa guarda são <code>proximo_passo</code>, <code>temperatura</code>, <code>perfil</code>, <code>objecao</code>, <code>dor</code>, <code>forma_pagamento_preferida</code> e <code>indicada_por</code>. Não há idade, renda nem profissão em campo estruturado. A pesquisa de check-in do Cliente A pode ter isso no CRM, mas o campo não foi mapeado. Dá para extrair em leitura, só em agregado.</p>
+<h3>Perfil do comprador que os dados sustentam (comportamento)</h3>
+<ul>
+<li>Quem já comprou antes e quem teve evento de checkout (5,8% contra 0,4% de quem não comprou).</li>
+<li>Carrinho recente, tocado em minutos.</li>
+<li>Lead que fala de pagamento e acesso. Quem só pergunta preço não converteu (0 de 16).</li>
+<li>Lead frio ou que só respondeu pesquisa: quase nada (0 de 3.666 no Cliente B).</li>
+</ul>
+<h3>Perfil da empresa cliente (hipótese)</h3>
+<p>Infoprodutor ou serviço com ticket de R$ 500 a R$ 15 mil, tráfego pago, checkout com recuperação, base de pelo menos 5 mil leads e 500 conversas por mês. Porte micro a PME. Decisor de 28 a 50 anos é suposição.</p>
+
+<h2 id="c-mercado">4. Preços de mercado (pesquisa de 27/11/2026)</h2>
+<p>Valores de páginas oficiais quando foi possível ler; "terceiro" indica fonte secundária.</p>
+<div class="tw"><table>
+<tr><th>Categoria</th><th>Produto</th><th>Cobrança e preço</th></tr>
+<tr><td rowspan="2">Agente de IA BR, entrada</td><td>Zaia</td><td>R$ 329 a R$ 989/mês (varia por fonte)</td></tr>
+<tr><td>Asaas CRM com IA</td><td>R$ 397 a R$ 497/mês, 1 a 2 números</td></tr>
+<tr><td rowspan="4">Plataforma BR, porte médio</td><td>RD Station Conversas</td><td>R$ 989 a R$ 2.699/mês; ativação R$ 1.999 (terceiro)</td></tr>
+<tr><td>Octadesk</td><td>R$ 1.399 / 2.499 / 4.399 por 1,5 mil / 3 mil / 5,5 mil conversas (terceiro, fontes divergem)</td></tr>
+<tr><td>Zenvia</td><td>R$ 600 a R$ 3.900/mês, canais à parte</td></tr>
+<tr><td>Respond.io / Botmaker</td><td>US$ 79 a 349/mês (IA a partir do Growth) / US$ 149 e 499 por 3 mil e 10 mil conversas</td></tr>
+<tr><td rowspan="3">Por resultado</td><td>Intercom Fin</td><td><b>US$ 0,99 por resultado</b></td></tr>
+<tr><td>Zendesk AI</td><td><b>R$ 9,50 a R$ 12 por resolução</b></td></tr>
+<tr><td>Salesforce Agentforce</td><td><b>US$ 2 por conversa</b></td></tr>
+<tr><td rowspan="2">SDR de IA (EUA)</td><td>11x</td><td>≈ US$ 40 a 45 mil/ano (terceiros)</td></tr>
+<tr><td>Artisan</td><td>US$ 9 mil a US$ 57 mil/ano (terceiros)</td></tr>
+<tr><td rowspan="2">Chatbot / no-code</td><td>Typebot</td><td>US$ 39 a US$ 89/mês</td></tr>
+<tr><td>Landbot</td><td>€ 32 a € 400/mês; chat de IA extra € 0,10</td></tr>
+</table></div>
+<h3>API oficial do WhatsApp (Meta), Brasil</h3>
+<p>Valores em BRL de terceiro, não confirmados na tabela oficial: marketing R$ 0,39 a 0,45 por mensagem; utilidade, autenticação e serviço R$ 0,04 a 0,05. Serviço passou a ser cobrado em 01/10/2026, com 1.000 gratuitas por mês por número.</p>
+<h3>Humano</h3>
+<p>Um SDR/atendente custa de R$ 4.500 a R$ 12.000 por mês com encargos, benefícios e comissão. Estimativa minha a partir de blogs de salário e calculadoras de encargo, sem fonte única.</p>
+<h3>Implantação segundo blogs de fornecedores</h3>
+<ul><li>Plataforma pronta: R$ 0 a R$ 2.000.</li><li>Agente sob medida integrado a CRM: <b>R$ 4 mil a R$ 25 mil</b> (outras fontes R$ 8 mil a R$ 60 mil), prazo de 7 dias a 8 semanas.</li></ul>
+<h3>Modelos de cobrança dominantes</h3>
+<ol><li>Assinatura por usuário, contato ou conversa (o mais comum no Brasil).</li><li>Por resolução ou resultado (padrão dos agentes de IA de suporte globais).</li><li>Créditos de IA como excedente.</li><li>Mensagem da Meta repassada à parte.</li><li>Por performance: não encontrei oferta pública.</li></ol>
+<div class="card"><b>Leitura do mercado:</b> agentes de IA de entrada custam R$ 300 a R$ 1.000 por mês; plataformas completas de médio porte, R$ 1.000 a R$ 4.500; quem cobra por resultado cobra o equivalente a US$ 1 a 2 por conversa ou resolução; setup sob medida fica em R$ 8 mil a R$ 30 mil.</div>
+
+<h2 id="c-sustenta">5. Sustentabilidade e preço</h2>
+<h3>Com o custo atual (layout v1), a tabela de planos que eu sugeri antes perde dinheiro</h3>
+<div class="tw"><table>
+<tr><th>Plano (rascunho anterior)</th><th class="n">Conversas/mês</th><th class="n">Motor a US$ 0,76</th><th class="n">Em R$</th><th class="n">Preço proposto</th></tr>
+<tr><td>Essencial</td><td class="n">1.500</td><td class="n">≈ US$ 1.140</td><td class="n">≈ R$ 6.300</td><td class="n">R$ 1.500 a 2.000</td></tr>
+<tr><td>Crescimento</td><td class="n">5.000</td><td class="n">≈ US$ 3.800</td><td class="n">≈ R$ 21.000</td><td class="n">R$ 3.500 a 5.000</td></tr>
+<tr><td>Operação</td><td class="n">15.000</td><td class="n">≈ US$ 11.400</td><td class="n">≈ R$ 63.000</td><td class="n">R$ 8.000 a 12.000</td></tr>
+</table></div>
+<p>O custo variável sozinho passa do preço em todos os planos. Hoje a operação só fecha porque roda em assinatura fixa e porque os projetos atuais são próprios.</p>
+<h3>Três caminhos para ficar de pé</h3>
+<ol>
+<li><b>Baixar o custo por chamada.</b> O layout v2/v3 (conhecimento fixo no system, contexto do lead na mensagem) mediu −96% em teste. Ele <b>não está no ar</b>: o v2 piorou em etapa (11,2% contra 4,5% de ruído), em 5 ou mais balões e em desconto. O v3 está pronto e sem teste. Se funcionar, o custo cairia para algo como US$ 0,03 por conversa (≈ R$ 0,17). Cálculo meu, não medição.</li>
+<li><b>Trocar o motor.</b> A Luna (GPT-6, em modo sombra no servidor) custou ≈ US$ 0,0016 por resposta, contra US$ 0,36 do Claude. Ainda não foi validada em qualidade.</li>
+<li><b>Cobrar a conversa pelo custo real</b> enquanto o v1 estiver no ar: excedente de R$ 4 a R$ 6 por conversa, mais caro que qualquer concorrente por resolução.</li>
+</ol>
+<div class="note"><b>Recomendação:</b> não publicar tabela de preço antes de o v3 ou a Luna passarem na bateria de qualidade. Enquanto isso, vender só <b>piloto pago com preço fechado</b> e volume controlado.</div>
+<h3>Regra de preço depois que o custo cair (a validar)</h3>
+<ul>
+<li>Mensalidade que cubra implantação diluída, suporte, servidor e chips, mais uma franquia de conversas.</li>
+<li>Preço de entrada próximo do mercado de agentes de IA (R$ 1.500 a R$ 2.500): a concorrência direta custa R$ 300 a R$ 1.000, e a Luísa justifica um prêmio por método, travas e atribuição, mas não o preço de uma plataforma completa.</li>
+<li>Excedente de R$ 0,50 a R$ 1,50 por conversa, abaixo dos US$ 1 a 2 por resolução do mercado.</li>
+<li>Taxa de sucesso só depois do grupo de controle.</li>
+</ul>
+
+<h2 id="c-setup">6. Quanto cobrar de implantação</h2>
+<p>O mercado cobra R$ 4 mil a R$ 25 mil por agente sob medida (setup de plataforma pronta é R$ 0 a R$ 2.000).</p>
+<p><b>O que a implantação exige:</b> montar o conteúdo do cliente (oferta, FAQ, personas, objeções); configurar CRM, canais e números; rodar a bateria de testes e o piloto em modo sombra; ajustar até passar na trava de voz; treinar o time para o handoff. Estimativa minha: 40 a 80 horas de trabalho especializado, a confirmar com as horas reais das últimas implantações.</p>
+<div class="tw"><table>
+<tr><th>Complexidade</th><th class="n">Setup sugerido</th></tr>
+<tr><td>1 projeto, 1 a 2 números, CRM simples</td><td class="n">R$ 6.000 a R$ 9.000</td></tr>
+<tr><td>Até 3 produtos, CRM integrado, 3 a 6 números</td><td class="n">R$ 12.000 a R$ 18.000</td></tr>
+<tr><td>10 ou mais números, rodízio, multi-produto</td><td class="n">R$ 22.000 a R$ 30.000</td></tr>
+</table></div>
+<p>O setup precisa cobrir o tempo humano, o custo mais caro e menos medido. Chips e aparelhos entram na verba do cliente ou numa linha separada.</p>
+
+<h2 id="c-entregaveis">7. Entregáveis por plano</h2>
+<div class="card"><h3 style="margin-top:0">Em todo plano (base)</h3><ul>
+<li>Atendimento reativo 24 h por WhatsApp, com método de vendas e trava de voz</li>
+<li>Regras de segurança: opt-out, anti-duplicidade e limite de envio por número</li>
+<li>Passagem para humano com aviso ao time</li>
+<li>Atribuição de vendas auditada (direta, automação ou conversa nossa)</li>
+<li>Relatório mensal, com a ressalva de que o ganho incremental não está provado</li>
+<li>Suporte por canal combinado e correção de conversa que saiu errada</li></ul></div>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Essencial <span class="sub">(≈ 1.500 conversas/mês)</span></h3><ul><li>1 projeto, 1 a 2 números</li><li>Recuperação de carrinho reativa</li><li>Painel básico</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Crescimento <span class="sub">(≈ 5.000 conversas/mês)</span></h3><ul><li>Até 3 produtos e 3 a 6 números</li><li>Recuperação ativa e reativação por objeção, com aprovação do cliente</li><li>Lead score por comportamento</li><li>Aviso de venda ao time comercial</li><li>Painel comercial com atribuição por origem</li><li>Relatório semanal</li></ul></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Operação <span class="sub">(≈ 15.000 conversas/mês)</span></h3><ul><li>10 ou mais números, com rodízio e vigia de chips</li><li>Disparo seguro com as travas do playbook, só com GO do cliente</li><li>Pós-venda e suporte pré-evento</li><li>SLA de suporte com prazo escrito</li><li>Teste com grupo de controle incluso</li><li>Revisão trimestral de conteúdo</li></ul></div>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Opcionais cobrados à parte</h3><ul><li>Chip e aparelho adicional</li><li>Novo produto fora da franquia</li><li>Hora de consultoria comercial</li><li>Integração com CRM fora do padrão</li><li>Auditoria de conversas (casoteca do cliente)</li></ul></div>
+<div class="card"><h3 style="margin-top:0" class="bad">Nunca entra em plano</h3><ul><li>Promessa de ausência de bloqueio de número</li><li>Disparo frio em massa</li><li>Garantia de venda</li><li>"Zero humano"</li></ul></div>
+</div>
+
+<h2 id="c-falta">8. O que falta para fechar</h2>
+<ol>
+<li><b>Custos fora do motor:</b> servidor, chips, aparelhos, e as horas das últimas implantações.</li>
+<li><b>Termos da Anthropic:</b> confirmar se a assinatura pode atender clientes de terceiros.</li>
+<li><b>Grupo de controle:</b> definir projeto e percentual.</li>
+<li><b>Caminho de custo:</b> testar o v3, validar a Luna ou cobrar pelo custo real.</li>
+<li><b>Idade e perfil do lead:</b> extrair do CRM em leitura, informando o campo da pesquisa.</li>
+</ol>
+<h3>Preços de mercado que não consegui confirmar</h3>
+<p>Take Blip, Digisac e Gupshup (sob consulta); planos Pro/Enterprise de Kommo, Respond.io e Zendesk; página oficial da Artisan; tabela oficial da Meta em BRL; ManyChat (fontes divergentes); salários de Glassdoor, Catho, Vagas e Robert Half. Um terceiro diz que a Salesforce comprou a Intercom/Fin em setembro; não confirmei na fonte oficial.</p>
+
+<footer>Estudo de custos de 27/11/2026 · documento de trabalho interno. Valores em dólar são equivalentes de API, não faturas.</footer>
+</div>
+</div>
+<script>
+function show(p,keep){document.querySelectorAll('.pane').forEach(e=>e.hidden=e.id!=='tab-'+p);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(!keep)window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.p==='custos'?'#custos':'#briefing');show(b.dataset.p)});
+function route(){var id=location.hash.slice(1);if(!id||id==='briefing')return show('briefing',true);if(id==='custos')return show('custos');var el=document.getElementById(id);if(!el)return;var p=el.closest('.pane');show(p.id.slice(4),true);el.scrollIntoView()}
+window.addEventListener('hashchange',route);route();
+</script>
+erce de ticket baixo, bancos ou quem exija API oficial.</li>
 </ol>
 <h3>O que falta para virar peça de venda final</h3>
 <ul><li>Custo por conversa, lead e venda</li><li>Resultado do grupo de controle</li><li>Idade e perfil do lead final</li><li>Preços atuais dos concorrentes</li><li>Quanto da implantação ainda exige código</li></ul>
